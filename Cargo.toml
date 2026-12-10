@@ -1,0 +1,40 @@
+[package]
+name = "suiter"
+version = "0.1.0"
+edition = "2021"
+rust-version = "1.85"
+authors = ["Arman <arman1o1@users.noreply.github.com>"]
+description = "Blazing-fast, zero-vendor-SDK Rust unified LLM client and CLI with provider:model routing, HTTP/2 pooling, hedged multi-model racing, and parallel tool execution."
+license = "MIT"
+repository = "https://github.com/arman1o1/suiter"
+readme = "README.md"
+keywords = ["llm", "ai", "aisuite", "openai", "anthropic"]
+categories = ["api-bindings", "asynchronous", "command-line-utilities"]
+
+[features]
+default = ["cli"]
+cli = ["dep:clap"]
+
+[[bin]]
+name = "suiter"
+path = "src/bin/suiter.rs"
+required-features = ["cli"]
+
+[dependencies]
+async-trait = "0.1"
+clap = { version = "4.5", features = ["derive"], optional = true }
+futures-core = "0.3"
+futures-util = "0.3"
+reqwest = { version = "0.12", default-features = false, features = ["json", "stream", "gzip", "brotli", "http2", "rustls-tls"] }
+serde = { version = "1.0", features = ["derive"] }
+serde_json = "1.0"
+thiserror = "2.0"
+tokio = { version = "1.40", features = ["rt-multi-thread", "macros", "time", "sync"] }
+
+[dev-dependencies]
+tokio = { version = "1.40", features = ["rt-multi-thread", "macros", "time", "sync", "net", "io-util"] }
+
+[profile.release]
+lto = "thin"
+codegen-units = 1
+strip = true
